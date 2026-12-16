@@ -1645,16 +1645,6 @@ body.locked { overflow: hidden; }
   font-size: 13px;
   line-height: 1.5;
 }
-.qa-ask {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--accent-price);
-  font-size: 13px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(189, 50, 50, 0.4);
-}
-.qa-ask:hover { color: var(--text); border-color: var(--text); }
-
 /* ---------- рейтинг и отзывы ---------- */
 
 .card-rating {

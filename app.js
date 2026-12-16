@@ -1179,31 +1179,6 @@ function openProduct(item) {
   resetReviewForm();
   el("p-reviews").hidden = false;
 
-  const qa = Array.isArray(item.qa) ? item.qa.filter((entry) => entry && entry.q) : [];
-  const qaList = el("p-qa-list");
-  qaList.innerHTML = "";
-  for (const entry of qa) {
-    const box = document.createElement("div");
-    box.className = "qa-item";
-    const question = document.createElement("p");
-    question.className = "qa-q";
-    question.textContent = entry.q;
-    box.appendChild(question);
-    if (entry.a) {
-      const answer = document.createElement("p");
-      answer.className = "qa-a";
-      answer.textContent = entry.a;
-      box.appendChild(answer);
-    }
-    qaList.appendChild(box);
-  }
-  const qaEmpty = el("p-qa-empty");
-  qaEmpty.textContent = qa.length ? "" : "Пока вопросов нет. Спросите — ответим и добавим сюда.";
-  qaEmpty.hidden = qa.length > 0;
-  const qaAsk = el("p-qa-ask");
-  if (qaAsk) qaAsk.href = botLink(item);
-  el("p-qa").hidden = false;
-
   const vacuum = el("p-vacuum");
   const pressedPuer = item.type === "Пуэр" && Number(item.weight_g) >= 100;
   if (pressedPuer) {

@@ -1665,16 +1665,6 @@ body.locked { overflow: hidden; }
   font-size: 13px;
   line-height: 1.5;
 }
-.qa-ask {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--accent-price);
-  font-size: 13px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(189, 50, 50, 0.4);
-}
-.qa-ask:hover { color: var(--text); border-color: var(--text); }
-
 /* ---------- рейтинг и отзывы ---------- */
 
 .card-rating {
@@ -2781,12 +2771,6 @@ body.locked { overflow: hidden; }
           </form>
         </div>
 
-        <div id="p-qa" hidden>
-          <div class="card-label">Вопросы и ответы</div>
-          <div class="qa-list" id="p-qa-list"></div>
-          <p class="qa-empty" id="p-qa-empty"></p>
-          <a class="qa-ask" id="p-qa-ask" href="#" target="_blank" rel="noopener">Задать вопрос</a>
-        </div>
         <div class="vacuum" id="p-vacuum" hidden>
           <button class="vacuum-toggle" id="p-vacuum-btn" type="button">
             <span class="arrow">▸</span> <span>Этот товар в вакуумной упаковке</span>
@@ -2909,7 +2893,7 @@ body.locked { overflow: hidden; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как заказать чай?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите позицию, добавьте в корзину, оставьте имя и телефон. Оплата СБП по номеру или перевод на карту."}}, {"@type": "Question", "name": "Сколько стоит доставка?", "acceptedAnswer": {"@type": "Answer", "text": "СДЭК до пункта выдачи или самовывоз. Стоимость и срок продавец называет до оплаты."}}, {"@type": "Question", "name": "Можно ли попробовать перед покупкой?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Есть пробники 3 × 6 г за 350 ₽ и навески от 25 г."}}, {"@type": "Question", "name": "Чем шу пуэр отличается от шена?", "acceptedAnswer": {"@type": "Answer", "text": "Шу проходит ускоренную ферментацию: земля, дерево, шоколад. Шен вызревает годами."}}, {"@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "СБП по номеру или перевод на карту. Реквизиты появляются после оформления."}}]}</script>
 
 
-<script src="app.js?v=20261217a" defer></script>
+<script src="app.js?v=20261217b" defer></script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.initTelegram && window.initTelegram()"></script>
 </body>
 </html>
