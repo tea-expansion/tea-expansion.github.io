@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tea Expansion — китайский чай">
 <meta property="og:description" content="Отбор. Вкус. Отправка. Пробники 3 × 6 г за 350 ₽.">
-<meta property="og:image" content="/photos/hero.jpg">
+<meta property="og:image" content="https://tea-expansion.github.io/photos/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312100d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23d04545' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://tea-expansion.github.io/">
 <meta property="og:url" content="https://tea-expansion.github.io/">
@@ -1885,6 +1885,20 @@ body.locked { overflow: hidden; }
   }
 }
 
+/* Пока нет отдельного горизонтального кадра, не повторяем фото шапки
+   на широком экране. На телефоне оставляем компактную полосу как было. */
+@media (min-width: 761px) {
+  .about.about-photo-mobile-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about.about-photo-mobile-only .about-photo {
+    display: none;
+  }
+  .about.about-photo-mobile-only .about-body {
+    max-width: 62ch;
+  }
+}
+
 /* ---------- плитки категорий ---------- */
 
 #popular { margin-top: 56px; }
@@ -2566,7 +2580,7 @@ body.locked { overflow: hidden; }
         <span class="filters-arrow" aria-hidden="true">▾</span>
       </button>
       <div class="row search">
-        <input id="q" type="search" placeholder="Поиск по названию…" autocomplete="off">
+        <input id="q" type="search" placeholder="Поиск по названию…" autocomplete="off" aria-label="Поиск по названию">
       </div>
     </div>
 
@@ -2603,7 +2617,9 @@ body.locked { overflow: hidden; }
     </ul>
   </section>
 
-  <section id="about" class="about">
+  <!-- Фото-заглушка в этом блоке оставлена только для мобильной версии:
+       на десктопе она повторяла hero. Ждёт отдельный горизонтальный кадр. -->
+  <section id="about" class="about about-photo-mobile-only">
     <div class="about-body">
       <p class="kicker">О нас</p>
       <h2>Почему здесь</h2>
@@ -2666,7 +2682,7 @@ body.locked { overflow: hidden; }
     </details>
     <details>
       <summary>Почему у некоторых позиций нет фото?</summary>
-      <p>Фотографируем сами, по очереди. Позиции без фото доступны под заказ, цену уточняем в боте.</p>
+      <p>Фотографируем сами, по очереди. Если фото ещё нет, позиция всё равно доступна к заказу: цена и наличие видны в карточке.</p>
     </details>
   </section>
 
@@ -2684,7 +2700,7 @@ body.locked { overflow: hidden; }
     <a href="/posuda/">Посуда</a>
   </div>
   <div class="wrap foot-legal">
-    <p>Tea Expansion. Данные продавца и реквизиты — по запросу в Telegram.</p>
+    <p>Tea Expansion. Данные продавца и реквизиты — по запросу в Telegram. <a href="/privacy">Политика данных</a></p>
     <p>Отправляя заказ, вы соглашаетесь на обработку персональных данных: имя, телефон, адрес доставки.</p>
   </div>
 </footer>
@@ -2890,7 +2906,7 @@ body.locked { overflow: hidden; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как заказать чай?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите позицию, добавьте в корзину, оставьте имя и телефон. Оплата СБП по номеру или перевод на карту."}}, {"@type": "Question", "name": "Сколько стоит доставка?", "acceptedAnswer": {"@type": "Answer", "text": "СДЭК до пункта выдачи или самовывоз. Стоимость и срок продавец называет до оплаты."}}, {"@type": "Question", "name": "Можно ли попробовать перед покупкой?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Есть пробники 3 × 6 г за 350 ₽ и навески от 25 г."}}, {"@type": "Question", "name": "Чем шу пуэр отличается от шена?", "acceptedAnswer": {"@type": "Answer", "text": "Шу проходит ускоренную ферментацию: земля, дерево, шоколад. Шен вызревает годами."}}, {"@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "СБП по номеру или перевод на карту. Реквизиты появляются после оформления."}}]}</script>
 
 
-<script src="app.js?v=20261206d" defer></script>
+<script src="app.js?v=20261217a" defer></script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.initTelegram && window.initTelegram()"></script>
 </body>
 </html>

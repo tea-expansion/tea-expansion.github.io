@@ -1878,6 +1878,20 @@ body.locked { overflow: hidden; }
   }
 }
 
+/* Пока нет отдельного горизонтального кадра, не повторяем фото шапки
+   на широком экране. На телефоне оставляем компактную полосу как было. */
+@media (min-width: 761px) {
+  .about.about-photo-mobile-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about.about-photo-mobile-only .about-photo {
+    display: none;
+  }
+  .about.about-photo-mobile-only .about-body {
+    max-width: 62ch;
+  }
+}
+
 /* ---------- плитки категорий ---------- */
 
 #popular { margin-top: 56px; }

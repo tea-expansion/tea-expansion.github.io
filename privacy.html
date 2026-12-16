@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Какие данные мы собираем — Tea Expansion</title>
+<meta name="description" content="Как Tea Expansion обрабатывает данные заказа: имя, телефон, адрес доставки и комментарий. Без рекламных cookies и сторонних счётчиков.">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="style.css?v=20261206d">
+<link rel="canonical" href="https://tea-expansion.github.io/privacy">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <style>
   .doc { max-width: 760px; margin: 0 auto; padding: 40px 0 80px; }
   .doc h1 { font-size: clamp(26px, 3vw, 34px); margin: 0 0 8px; }
@@ -15,15 +17,6 @@
   .doc a { color: var(--text); }
   .doc .updated { color: var(--dim); font-size: 13px; }
   .doc .back { display: inline-block; margin-top: 28px; color: var(--accent-price); }
-  .doc .todo {
-    margin-top: 28px;
-    padding: 12px 16px;
-    border: 1px dashed rgba(233, 220, 196, 0.3);
-    border-radius: var(--r-sm);
-    color: var(--dim);
-    font-size: 13px;
-    line-height: 1.6;
-  }
 </style>
 </head>
 <body>
@@ -44,7 +37,7 @@
 <main class="wrap">
   <article class="doc">
     <h1>Какие данные мы собираем</h1>
-    <p class="updated">Обновлено 6 декабря 2026 года</p>
+    <p class="updated">Обновлено 17 декабря 2026 года</p>
 
     <p>Коротко: мы собираем только то, без чего нельзя привезти заказ, и не
     передаём это никому, кроме службы доставки.</p>
@@ -67,8 +60,9 @@
       <li><b>Продавец</b> — читает заказ, чтобы отправить чай.</li>
       <li><b>Служба доставки (СДЭК)</b> — получает имя, телефон и адрес пункта
       выдачи. Больше ничего.</li>
-      <li><b>Хостинг сайта (Cloudflare)</b> и <b>Netlify</b> — технически
-      хранят отправленные формы и файлы сайта.</li>
+      <li><b>GitHub Pages</b> — хранит файлы сайта и отдаёт страницы.
+      <b>Cloudflare Workers</b> принимает и сохраняет заказы, отзывы и вопросы
+      к товарам, пока продавец их не обработает.</li>
       <li><b>Telegram</b> — если вы пишете нам в бота, сообщение хранится
       в переписке.</li>
     </ul>
@@ -90,23 +84,8 @@
     <a href="https://t.me/TeaExpansionBot" target="_blank" rel="noopener">@TeaExpansionBot</a>
     — ответим и сделаем.</p>
 
-    <div class="todo">
-      Здесь не хватает реквизитов: кто именно оператор (ИП, самозанятый или
-      ООО), ИНН и адрес для письменных обращений. Без них политика неполная —
-      пришлите, впишу.
-    </div>
-
     <a class="back" href="/">← Вернуться в магазин</a>
   </article>
 </main>
-
-<script>
-  // та же плашка, что на главной
-  try {
-    if (localStorage.getItem("tea_cookies_ok") === "1") {
-      document.getElementById("cookies").hidden = true;
-    }
-  } catch (error) {}
-</script>
 </body>
 </html>

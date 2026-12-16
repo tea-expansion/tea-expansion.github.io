@@ -1963,16 +1963,20 @@ async function load() {
   }
 
   try {
-    // /api/catalog отдают сервер и Worker, /catalog.json — статический хостинг
-    // (GitHub Pages, зеркала), где нет своих API.
+    // На GitHub Pages свой API не нужен: каталог лежит рядом статикой.
+    // Не дёргаем заведомо несуществующий /api/catalog — меньше лишних 404
+    // и быстрее первая отрисовка для тех, у кого ещё нет кэша каталога.
     let response = null;
     let lastError = null;
-    for (const url of [
-      "/api/catalog?v=" + Date.now(),
-      "/api/catalog",
-      "/catalog.json?v=" + Date.now(),
-      "/catalog.json",
-    ]) {
+    const catalogUrls = API_BASE
+      ? ["/catalog.json?v=" + Date.now(), "/catalog.json"]
+      : [
+          "/api/catalog?v=" + Date.now(),
+          "/api/catalog",
+          "/catalog.json?v=" + Date.now(),
+          "/catalog.json",
+        ];
+    for (const url of catalogUrls) {
       try {
         const attempt = await fetch(url, { cache: "no-store" });
         if (attempt.ok) {
