@@ -1034,6 +1034,19 @@ function reviewWord(count) {
   return n + " отзывов";
 }
 
+function setReviewsOpen(open) {
+  const toggle = el("p-reviews-toggle");
+  const body = el("p-reviews-body");
+  if (!toggle || !body) return;
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  body.hidden = !open;
+  const label = el("p-reviews-trigger-text");
+  if (label) {
+    const hasReviews = el("p-reviews-list").children.length > 0;
+    label.textContent = open ? "Свернуть" : hasReviews ? "Смотреть отзывы" : "Оставить отзыв";
+  }
+}
+
 function openProduct(item) {
   const byGram = soldByGram(item);
   productItem = byGram ? null : portionItem(item, Number(item.weight_g) || 0);
@@ -1178,6 +1191,7 @@ function openProduct(item) {
   el("review-item").value = item.id || "";
   resetReviewForm();
   el("p-reviews").hidden = false;
+  setReviewsOpen(false);
 
   const vacuum = el("p-vacuum");
   const pressedPuer = item.type === "Пуэр" && Number(item.weight_g) >= 100;
@@ -2000,6 +2014,10 @@ if (el("review-form")) {
   for (const button of el("review-stars").querySelectorAll("button")) {
     button.addEventListener("click", () => setReviewRating(Number(button.dataset.value)));
   }
+  el("p-reviews-toggle").addEventListener("click", () => {
+    const expanded = el("p-reviews-toggle").getAttribute("aria-expanded") === "true";
+    setReviewsOpen(!expanded);
+  });
 }
 el("f-delivery").addEventListener("change", toggleAddressField);
 el("modal").addEventListener("click", (e) => {

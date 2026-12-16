@@ -1401,7 +1401,7 @@ body.locked { overflow: hidden; }
     gap: 28px;
     padding: 28px;
   }
-  .product-media { flex: 0 0 50%; }
+  .product-media { flex: 0 0 50%; position: sticky; top: 28px; }
   .product-photo { aspect-ratio: 4 / 3; border-radius: var(--r-md); }
   .gallery { flex-wrap: wrap; overflow: visible; padding: 10px 0 0; }
   .product-info { flex: 1; padding: 4px 56px 0 0; }
@@ -1661,6 +1661,72 @@ body.locked { overflow: hidden; }
   font: 500 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   letter-spacing: 0;
   text-transform: none;
+}
+
+.reviews { margin-top: 18px; }
+.reviews-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: linear-gradient(135deg, rgba(233, 220, 196, 0.055), rgba(233, 220, 196, 0.012));
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--t) var(--ease), background var(--t) var(--ease);
+}
+.reviews-toggle:hover {
+  border-color: var(--line-strong);
+  background: linear-gradient(135deg, rgba(233, 220, 196, 0.09), rgba(233, 220, 196, 0.025));
+}
+.reviews-heading { display: flex; align-items: baseline; min-width: 0; }
+.reviews-title {
+  color: var(--dim);
+  font: 500 10px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.reviews-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--t) var(--ease);
+}
+.reviews-toggle:hover .reviews-trigger,
+.reviews-toggle[aria-expanded="true"] .reviews-trigger { color: var(--text); }
+.reviews-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--t) var(--ease);
+}
+.reviews-toggle[aria-expanded="true"] .reviews-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+.reviews-body {
+  padding: 14px 2px 2px;
+  animation: reviews-in 200ms var(--ease);
+}
+@keyframes reviews-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews-body { animation: none; }
+  .reviews-chevron { transition: none; }
 }
 
 .review-stars {
