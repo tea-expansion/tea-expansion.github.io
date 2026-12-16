@@ -309,6 +309,27 @@ function photoSrc(item) {
   return photoPath(item.photo || "");
 }
 
+function photoPlaceholder(box, item, compact) {
+  box.innerHTML = "";
+  box.classList.add("photo-placeholder");
+  if (compact) {
+    box.classList.add("thumb-empty");
+    const mono = document.createElement("span");
+    mono.className = "mono";
+    mono.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
+    box.appendChild(mono);
+    return;
+  }
+  box.classList.remove("thumb-empty", "photo-empty");
+  const name = document.createElement("span");
+  name.className = "ph-name";
+  name.textContent = shortName(item.name || "Чай");
+  const note = document.createElement("span");
+  note.className = "ph-note";
+  note.textContent = "Фото скоро";
+  box.append(name, note);
+}
+
 function thumbBox(item, className) {
   const box = document.createElement("div");
   box.className = className;
@@ -320,16 +341,11 @@ function thumbBox(item, className) {
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", () => {
-      box.classList.add("thumb-empty");
-      box.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
+      photoPlaceholder(box, item, className === "thumb-sm");
     });
     box.appendChild(img);
   } else {
-    box.classList.add("thumb-empty");
-    const mono = document.createElement("span");
-    mono.className = "mono";
-    mono.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
-    box.appendChild(mono);
+    photoPlaceholder(box, item, className === "thumb-sm");
   }
   return box;
 }
@@ -1025,7 +1041,7 @@ function openProduct(item) {
 
   const mainPhoto = el("p-photo");
   mainPhoto.innerHTML = "";
-  mainPhoto.classList.remove("photo-empty");
+  mainPhoto.classList.remove("photo-empty", "photo-placeholder");
   const mainSrc = photoPath(item.photo);
   if (mainSrc) {
     const img = document.createElement("img");
@@ -1033,8 +1049,7 @@ function openProduct(item) {
     img.alt = item.name;
     mainPhoto.appendChild(img);
   } else {
-    mainPhoto.classList.add("photo-empty");
-    mainPhoto.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
+    photoPlaceholder(mainPhoto, item, false);
   }
 
   const photos = (item.gallery && item.gallery.length ? item.gallery : [item.photo]).filter(Boolean);
@@ -1794,7 +1809,7 @@ function renderPicks() {
       img.loading = "lazy";
       thumb.appendChild(img);
     } else {
-      thumb.textContent = (item.name || "?").trim().charAt(0).toUpperCase();
+      photoPlaceholder(thumb, item, false);
     }
 
     const name = document.createElement("b");

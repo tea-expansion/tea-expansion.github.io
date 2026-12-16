@@ -1957,6 +1957,83 @@ body.locked { overflow: hidden; }
   letter-spacing: 0.02em;
 }
 
+/* Нейтральная заглушка вместо ИИ-обложки: название позиции и пометка. */
+.photo-placeholder {
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+  text-align: center;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    rgba(233, 220, 196, 0.075),
+    rgba(233, 220, 196, 0.025) 62%,
+    rgba(233, 220, 196, 0.012)
+  );
+}
+
+.photo-placeholder .ph-name {
+  display: block;
+  max-width: 100%;
+  color: rgba(239, 230, 212, 0.82);
+  font: 400 clamp(14px, 4.2vw, 18px)/1.28 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.photo-placeholder .ph-note {
+  display: block;
+  color: rgba(239, 230, 212, 0.4);
+  font: 500 9px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.product-photo.photo-placeholder {
+  gap: 12px;
+  padding: 28px;
+}
+
+.product-photo.photo-placeholder .ph-name {
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.18;
+}
+
+.product-photo.photo-placeholder .ph-note {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+.pick-photo.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  text-align: center;
+  background: radial-gradient(
+    120% 100% at 50% 0%,
+    rgba(233, 220, 196, 0.075),
+    rgba(233, 220, 196, 0.02)
+  );
+}
+
+.pick-photo.photo-placeholder .ph-name {
+  font: 400 11px/1.25 Georgia, "Times New Roman", serif;
+  color: rgba(239, 230, 212, 0.78);
+}
+
+.pick-photo.photo-placeholder .ph-note {
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.line .thumb-sm.photo-placeholder {
+  padding: 0;
+  background: rgba(233, 220, 196, 0.04);
+}
+
 /* ---------- оплата после заказа ---------- */
 
 .pay { display: grid; gap: 5px; }
