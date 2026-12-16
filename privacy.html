@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какие данные мы собираем — Tea Expansion</title>
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="style.css?v=20261206d">
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 40px 0 80px; }
+  .doc h1 { font-size: clamp(26px, 3vw, 34px); margin: 0 0 8px; }
+  .doc h2 { font-size: 19px; margin: 32px 0 10px; }
+  .doc p, .doc li { color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+  .doc ul { padding-left: 20px; margin: 10px 0; }
+  .doc a { color: var(--text); }
+  .doc .updated { color: var(--dim); font-size: 13px; }
+  .doc .back { display: inline-block; margin-top: 28px; color: var(--accent-price); }
+  .doc .todo {
+    margin-top: 28px;
+    padding: 12px 16px;
+    border: 1px dashed rgba(233, 220, 196, 0.3);
+    border-radius: var(--r-sm);
+    color: var(--dim);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">Tea <span>Expansion</span></div>
+    <nav>
+      <a href="/#catalog">Каталог</a>
+      <a href="/#delivery">Доставка</a>
+    </nav>
+    <div class="head-actions">
+      <a class="cta" href="https://t.me/TeaExpansionBot" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="doc">
+    <h1>Какие данные мы собираем</h1>
+    <p class="updated">Обновлено 6 декабря 2026 года</p>
+
+    <p>Коротко: мы собираем только то, без чего нельзя привезти заказ, и не
+    передаём это никому, кроме службы доставки.</p>
+
+    <h2>Что вы нам даёте</h2>
+    <ul>
+      <li><b>Имя</b> — чтобы к вам обратиться и подписать посылку.</li>
+      <li><b>Телефон</b> — чтобы согласовать заказ и передать номер для СДЭК.</li>
+      <li><b>Адрес пункта выдачи или адрес доставки</b> — если выбрали СДЭК.</li>
+      <li><b>Комментарий к заказу</b> — если вы его написали.</li>
+      <li><b>Почта или Telegram</b> — только если вы сами написали нам туда.</li>
+    </ul>
+
+    <h2>Зачем</h2>
+    <p>Чтобы принять заказ, собрать его, отправить и держать с вами связь до
+    получения. Для рассылок, рекламы и профилирования данные не используются.</p>
+
+    <h2>Кто их видит</h2>
+    <ul>
+      <li><b>Продавец</b> — читает заказ, чтобы отправить чай.</li>
+      <li><b>Служба доставки (СДЭК)</b> — получает имя, телефон и адрес пункта
+      выдачи. Больше ничего.</li>
+      <li><b>Хостинг сайта (Cloudflare)</b> и <b>Netlify</b> — технически
+      хранят отправленные формы и файлы сайта.</li>
+      <li><b>Telegram</b> — если вы пишете нам в бота, сообщение хранится
+      в переписке.</li>
+    </ul>
+    <p>Мы не продаём и не передаём данные третьим лицам для рекламы.</p>
+
+    <h2>Cookies и хранилище браузера</h2>
+    <p>Сайт не ставит рекламных cookies и не подключает сторонних счётчиков.
+    В браузере сохраняются корзина и ваш ответ на плашку про cookies — чтобы
+    заказ не пропал при обновлении страницы. Это можно стереть, очистив данные
+    сайта в браузере.</p>
+
+    <h2>Сколько храним</h2>
+    <p>Данные заказа — пока он нужен для гарантии и повторных обращений.
+    Переписку в Telegram — пока вы её не удалите. Скажите удалить — удалим.</p>
+
+    <h2>Ваши права</h2>
+    <p>Вы можете попросить показать, исправить или удалить ваши данные,
+    отозвать согласие на обработку. Напишите об этом в Telegram
+    <a href="https://t.me/TeaExpansionBot" target="_blank" rel="noopener">@TeaExpansionBot</a>
+    — ответим и сделаем.</p>
+
+    <div class="todo">
+      Здесь не хватает реквизитов: кто именно оператор (ИП, самозанятый или
+      ООО), ИНН и адрес для письменных обращений. Без них политика неполная —
+      пришлите, впишу.
+    </div>
+
+    <a class="back" href="/">← Вернуться в магазин</a>
+  </article>
+</main>
+
+<script>
+  // та же плашка, что на главной
+  try {
+    if (localStorage.getItem("tea_cookies_ok") === "1") {
+      document.getElementById("cookies").hidden = true;
+    }
+  } catch (error) {}
+</script>
+</body>
+</html>

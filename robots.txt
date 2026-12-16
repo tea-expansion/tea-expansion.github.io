@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /payment.json
+Allow: /
+Sitemap: https://mankiiiiiiiiiiiiiiiiiiiiii.github.io/sitemap.xml
