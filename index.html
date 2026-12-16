@@ -2161,6 +2161,51 @@ body.locked { overflow: hidden; }
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+.pay-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.pay-value b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.copy-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(233, 220, 196, 0.03);
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t) var(--ease), border-color var(--t) var(--ease), background var(--t) var(--ease);
+}
+.copy-btn:hover {
+  border-color: var(--line-strong);
+  background: rgba(233, 220, 196, 0.07);
+  color: var(--text);
+}
+.copy-btn:active { transform: translateY(1px); }
+.copy-btn.copied {
+  border-color: rgba(163, 181, 142, 0.42);
+  background: rgba(163, 181, 142, 0.08);
+  color: var(--ok);
+}
+.copy-icon { display: block; }
+.order-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.order-number .copy-btn { width: 26px; height: 26px; border-radius: 7px; }
 .order-actions {
   display: flex;
   flex-direction: column;
@@ -2991,7 +3036,7 @@ body.locked { overflow: hidden; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как заказать чай?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите позицию, добавьте в корзину, оставьте имя и телефон. Оплата СБП по номеру или перевод на карту."}}, {"@type": "Question", "name": "Сколько стоит доставка?", "acceptedAnswer": {"@type": "Answer", "text": "СДЭК до пункта выдачи или самовывоз. Стоимость и срок продавец называет до оплаты."}}, {"@type": "Question", "name": "Можно ли попробовать перед покупкой?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Есть пробники 3 × 6 г за 350 ₽ и навески от 25 г."}}, {"@type": "Question", "name": "Чем шу пуэр отличается от шена?", "acceptedAnswer": {"@type": "Answer", "text": "Шу проходит ускоренную ферментацию: земля, дерево, шоколад. Шен вызревает годами."}}, {"@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "СБП по номеру или перевод на карту. Реквизиты появляются после оформления."}}]}</script>
 
 
-<script src="app.js?v=20261217d" defer></script>
+<script src="app.js?v=20261217e" defer></script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.initTelegram && window.initTelegram()"></script>
 </body>
 </html>

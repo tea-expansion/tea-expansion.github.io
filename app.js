@@ -1432,10 +1432,40 @@ async function postForm(fields) {
   if (!response.ok) throw new Error("network");
 }
 
+function fallbackCopyText(text) {
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch (error) {
+    return false;
+  }
+}
+
 function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(() => {});
+    return navigator.clipboard
+      .writeText(text)
+      .then(() => true)
+      .catch(() => fallbackCopyText(text));
   }
+  return Promise.resolve(fallbackCopyText(text));
+}
+
+const COPY_ICON =
+  '<svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+const COPY_OK_ICON =
+  '<svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"></path></svg>';
+
+function copyButtonHtml(value, ariaLabel, doneText) {
+  return `<button class="copy-btn" type="button" data-copy="${escapeHtml(value)}" data-copied="${escapeHtml(doneText)}" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(ariaLabel)}">${COPY_ICON}</button>`;
 }
 
 async function showOrderResult(number, total) {
@@ -1444,32 +1474,23 @@ async function showOrderResult(number, total) {
   lines.push(`<h3>Заказ №${number}</h3>`);
   lines.push(`<p class="hint">Сумма: ${money(total)}. Заказ принят.</p>`);
 
-  if (payment.sbp) {
-    lines.push(
-      `<div class="pay"><span>СБП по номеру</span><b>${escapeHtml(payment.sbp)}</b></div>`
-    );
-  }
-  if (payment.card) {
-    lines.push(
-      `<div class="pay"><span>Перевод на карту</span><b>${escapeHtml(payment.card)}</b></div>`
-    );
-  }
-  if (payment.name) {
-    lines.push(`<div class="pay"><span>Получатель</span><b>${escapeHtml(payment.name)}</b></div>`);
-  }
+  const payRow = (label, value, ariaLabel, doneText) => {
+    if (!value) return "";
+    return `<div class="pay"><span>${escapeHtml(label)}</span><div class="pay-value"><b>${escapeHtml(value)}</b>${copyButtonHtml(value, ariaLabel, doneText)}</div></div>`;
+  };
+  lines.push(payRow("СБП по номеру", payment.sbp, "Скопировать номер СБП", "Номер СБП скопирован"));
+  lines.push(payRow("Перевод на карту", payment.card, "Скопировать номер карты", "Номер карты скопирован"));
+  lines.push(payRow("Получатель", payment.name, "Скопировать имя получателя", "Имя получателя скопировано"));
   if (!payment.sbp && !payment.card) {
     lines.push('<div class="pay">Реквизиты пришлём после подтверждения.</div>');
   }
 
   lines.push(
-    `<p class="hint">В комментарии к переводу укажите номер заказа: <code>${escapeHtml(number)}</code>.</p>`
+    `<p class="hint">В комментарии к переводу укажите номер заказа: <span class="order-number"><code>${escapeHtml(number)}</code>${copyButtonHtml(number, "Скопировать номер заказа", "Номер заказа скопирован")}</span>.</p>`
   );
   lines.push('<div class="order-actions">');
   lines.push(
     `<button class="primary" id="paid-btn" type="button">Я оплатил</button>`
-  );
-  lines.push(
-    `<button class="link" id="copy-sbp" type="button">Скопировать реквизиты</button>`
   );
   lines.push("</div>");
   lines.push(
@@ -1481,14 +1502,25 @@ async function showOrderResult(number, total) {
   const sheet = el("modal").querySelector(".sheet");
   if (sheet) sheet.scrollTop = 0;
 
-  const copyButton = el("copy-sbp");
-  if (copyButton) {
-    copyButton.addEventListener("click", () => {
-      const text = [payment.sbp, payment.card, payment.name, number]
-        .filter(Boolean)
-        .join(" ");
-      copyText(text);
-      copyButton.textContent = "Скопировано";
+  for (const copyButton of el("order-result").querySelectorAll(".copy-btn")) {
+    copyButton.addEventListener("click", async () => {
+      const value = copyButton.getAttribute("data-copy") || "";
+      const ok = await copyText(value);
+      if (!ok) {
+        toast("Не удалось скопировать");
+        return;
+      }
+      copyButton.classList.add("copied");
+      copyButton.innerHTML = COPY_OK_ICON;
+      copyButton.setAttribute("aria-label", "Скопировано");
+      toast(copyButton.getAttribute("data-copied") || "Скопировано");
+      clearTimeout(copyButton._copyTimer);
+      copyButton._copyTimer = setTimeout(() => {
+        copyButton.classList.remove("copied");
+        copyButton.innerHTML = COPY_ICON;
+        const label = copyButton.getAttribute("title") || "Скопировать";
+        copyButton.setAttribute("aria-label", label);
+      }, 1600);
     });
   }
 
