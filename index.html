@@ -1132,6 +1132,10 @@ nav { display: none; }
   border-color: rgba(239, 230, 212, 0.45);
   background: rgba(233, 220, 196, 0.03);
 }
+.field input[aria-invalid="true"] {
+  border-color: rgba(207, 159, 146, 0.6);
+  background: rgba(207, 159, 146, 0.04);
+}
 .field textarea {
   height: auto;
   min-height: 100px;
@@ -2780,7 +2784,7 @@ body.locked { overflow: hidden; }
     </details>
     <details>
       <summary>Можно ли попробовать перед покупкой?</summary>
-      <p>Да. Есть пробники 3 × 6 г за 350 ₽: три чая по шесть граммов. И навески от 25 г — блин можно взять по частям.</p>
+      <p>Да. Есть пробники 3 × 6 г за 350 ₽: три чая по шесть граммов. У большинства блинов можно взять навеску от 25 г; некоторые продаются только целиком.</p>
     </details>
     <details>
       <summary>Чем шу пуэр отличается от шена?</summary>
@@ -2958,7 +2962,7 @@ body.locked { overflow: hidden; }
 
       <div class="field">
         <label for="f-phone">Телефон</label>
-        <input id="f-phone" name="phone" required inputmode="tel" placeholder="+7 900 000-00-00">
+        <input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+7 912 345-67-89">
       </div>
 
       <div class="field">
@@ -3036,7 +3040,7 @@ body.locked { overflow: hidden; }
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как заказать чай?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите позицию, добавьте в корзину, оставьте имя и телефон. Оплата СБП по номеру или перевод на карту."}}, {"@type": "Question", "name": "Сколько стоит доставка?", "acceptedAnswer": {"@type": "Answer", "text": "СДЭК до пункта выдачи или самовывоз. Стоимость и срок продавец называет до оплаты."}}, {"@type": "Question", "name": "Можно ли попробовать перед покупкой?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Есть пробники 3 × 6 г за 350 ₽ и навески от 25 г."}}, {"@type": "Question", "name": "Чем шу пуэр отличается от шена?", "acceptedAnswer": {"@type": "Answer", "text": "Шу проходит ускоренную ферментацию: земля, дерево, шоколад. Шен вызревает годами."}}, {"@type": "Question", "name": "Как оплатить заказ?", "acceptedAnswer": {"@type": "Answer", "text": "СБП по номеру или перевод на карту. Реквизиты появляются после оформления."}}]}</script>
 
 
-<script src="app.js?v=20261217e" defer></script>
+<script src="app.js?v=20261217f" defer></script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.initTelegram && window.initTelegram()"></script>
 </body>
 </html>

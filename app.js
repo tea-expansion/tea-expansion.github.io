@@ -12,7 +12,8 @@ const TYPE_MAP = {
 
 const ERROR_TEXT = {
   имя: "Как к вам обращаться? Минимум две буквы.",
-  телефон: "Телефон в формате +7 900 000-00-00.",
+  телефон: "Проверьте телефон: нужен российский номер, например +7 912 345-67-89.",
+  телефон_пример: "Похоже, это номер для примера. Укажите настоящий телефон — по нему свяжемся по заказу.",
   адрес: "Напишите город и пункт выдачи — минимум 8 символов.",
   доставка: "Выберите способ доставки.",
   согласие: "Нужно согласие на обработку данных.",
@@ -128,6 +129,8 @@ function portionItem(source, grams) {
 function weightOptions(item) {
   const weight = Number(item.weight_g) || 0;
   if (!item.price_rub) return [];
+  // Дорогие блины, которые продаются только целиком: навески не предлагаем.
+  if (item.whole_only) return [];
   if (soldByGram(item)) {
     // Россыпь: только шаги навески и только пока хватает остатка.
     const stock = Number(item.stock);
@@ -154,7 +157,7 @@ function restorePortions() {
     const [baseId, gramsText] = id.split("@");
     const base = map[baseId];
     const grams = Number(gramsText);
-    if (base && grams) customItems[id] = portionItem(base, grams);
+    if (base && grams && !base.whole_only) customItems[id] = portionItem(base, grams);
   }
 }
 
@@ -494,7 +497,9 @@ function renderGrid() {
       item.group === "Посуда" || nameHasWeight || !item.weight_g
         ? ""
         : item.weight_g + " г";
-    meta.textContent = [catOf(item), weight].filter(Boolean).join(" · ");
+    meta.textContent = [catOf(item), weight, item.whole_only ? "только целиком" : ""]
+      .filter(Boolean)
+      .join(" · ");
 
     const price = document.createElement("div");
     price.className = "price";
@@ -1372,11 +1377,40 @@ function escapeHtml(value) {
   }[ch]));
 }
 
+function phoneDigits(value) {
+  return String(value || "").replace(/\D/g, "");
+}
+
+// Российский номер в привычном виде: +7 XXX XXX-XX-XX, 8XXXXXXXXXX или 10 цифр.
+function normalizeRuPhone(value) {
+  let digits = phoneDigits(value);
+  if (digits.length === 11 && (digits[0] === "7" || digits[0] === "8")) {
+    digits = digits.slice(1);
+  }
+  if (digits.length !== 10 || !/^[3489]/.test(digits)) return "";
+  return digits;
+}
+
+function phoneLooksPlaceholder(national) {
+  // Отсекаем заведомо тестовые наборы: 9999999999, 9000000000, 1234567890 и т.п.
+  if (/(\d)\1{7,}/.test(national)) return true;
+  if (/^(1234567890|0123456789|9876543210|0987654321)$/.test(national)) return true;
+  return false;
+}
+
+function formatRuPhone(value) {
+  const national = normalizeRuPhone(value);
+  if (!national) return String(value || "").trim();
+  return `+7 ${national.slice(0, 3)} ${national.slice(3, 6)}-${national.slice(6, 8)}-${national.slice(8, 10)}`;
+}
+
 function orderFields() {
   const delivery = el("f-delivery").value;
+  const phoneRaw = el("f-phone").value.trim();
+  const phone = normalizeRuPhone(phoneRaw) ? formatRuPhone(phoneRaw) : phoneRaw;
   return {
     name: el("f-name").value.trim(),
-    phone: el("f-phone").value.trim(),
+    phone,
     delivery,
     address: delivery === "СДЭК" ? el("f-address").value.trim() : "",
     comment: el("f-comment").value.trim(),
@@ -1386,8 +1420,9 @@ function orderFields() {
 function orderProblem(fields) {
   const letters = fields.name.replace(/[^A-Za-zА-Яа-яЁё]/g, "");
   if (letters.length < 2) return "имя";
-  const digits = (fields.phone.match(/\d/g) || []).length;
-  if (digits < 10) return "телефон";
+  const national = normalizeRuPhone(fields.phone);
+  if (!national) return "телефон";
+  if (phoneLooksPlaceholder(national)) return "телефон_пример";
   if (fields.delivery === "СДЭК" && fields.address.length < 8) return "адрес";
   if (!el("f-consent").checked) return "согласие";
   return "";
@@ -1641,6 +1676,10 @@ async function submitOrder(event) {
   const problem = orderProblem(fields);
   if (problem) {
     errorBox.textContent = ERROR_TEXT[problem];
+    if (problem === "телефон" || problem === "телефон_пример") {
+      el("f-phone").setAttribute("aria-invalid", "true");
+      el("f-phone").focus();
+    }
     return;
   }
 
@@ -2059,6 +2098,18 @@ if (el("review-form")) {
   });
 }
 el("f-delivery").addEventListener("change", toggleAddressField);
+el("f-phone").addEventListener("blur", () => {
+  const raw = el("f-phone").value.trim();
+  if (!raw) return;
+  const national = normalizeRuPhone(raw);
+  if (national && !phoneLooksPlaceholder(national)) {
+    el("f-phone").value = formatRuPhone(raw);
+    el("f-phone").removeAttribute("aria-invalid");
+  }
+});
+el("f-phone").addEventListener("input", () => {
+  el("f-phone").removeAttribute("aria-invalid");
+});
 el("modal").addEventListener("click", (e) => {
   if (e.target === el("modal")) closeCheckout();
 });
