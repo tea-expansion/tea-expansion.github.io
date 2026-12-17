@@ -1052,16 +1052,6 @@ function setReviewsOpen(open) {
   }
 }
 
-function noteTone(note) {
-  const value = String(note || "").toLowerCase();
-  if (/(земля|дерев|орех|какао|шоколад|каштан)/.test(value)) return "earth";
-  if (/(мёд|мед|карамел|сухофрукт|слад|сливк|бархат)/.test(value)) return "sweet";
-  if (/(цвет|сирен|орхид|роз|жасмин)/.test(value)) return "floral";
-  if (/(свеж|сен[оа]|трав|зелен|зелён|минерал)/.test(value)) return "fresh";
-  if (/(прожар|дым|тепл|тёпл|согрев|горч|гореч)/.test(value)) return "roast";
-  return "neutral";
-}
-
 function openProduct(item) {
   const byGram = soldByGram(item);
   productItem = byGram ? null : portionItem(item, Number(item.weight_g) || 0);
@@ -1133,7 +1123,7 @@ function openProduct(item) {
     notesBox.innerHTML = "";
     for (const note of notes) {
       const tag = document.createElement("span");
-      tag.className = "note note--" + noteTone(note);
+      tag.className = "note";
       tag.textContent = note;
       notesBox.appendChild(tag);
     }
